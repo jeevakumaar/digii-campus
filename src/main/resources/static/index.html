@@ -1,0 +1,1128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digii Campus | Campus Mobility Intelligence</title>
+
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --background: #f5f7fb;
+            --surface: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --success: #15803d;
+            --danger: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            flex-shrink: 0;
+            background: #111827;
+            color: white;
+            padding: 24px 16px;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 800;
+            margin: 0 0 6px;
+        }
+
+        .brand span {
+            color: #a5b4fc;
+        }
+
+        .brand-caption {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-bottom: 32px;
+            line-height: 1.5;
+        }
+
+        .nav-label {
+            margin: 22px 12px 10px;
+            font-size: 11px;
+            letter-spacing: 1.3px;
+            color: #9ca3af;
+            text-transform: uppercase;
+        }
+
+        .nav-item {
+            width: 100%;
+            border: 0;
+            padding: 13px 14px;
+            margin: 4px 0;
+            border-radius: 9px;
+            background: transparent;
+            color: #d1d5db;
+            text-align: left;
+            transition: 0.2s;
+        }
+
+        .nav-item:hover {
+            background: #263247;
+            color: white;
+        }
+
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topbar {
+            min-height: 82px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .topbar h1 {
+            margin: 0 0 6px;
+            font-size: 23px;
+        }
+
+        .topbar p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .profile {
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: #eef2ff;
+            color: var(--primary-dark);
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .content {
+            padding: 28px 30px;
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        .page-section[hidden] {
+            display: none !important;
+        }
+
+        .welcome {
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 16px;
+            color: white;
+            background: linear-gradient(120deg, #4338ca, #6366f1, #818cf8);
+        }
+
+        .welcome h2 {
+            margin: 0 0 10px;
+            font-size: 25px;
+        }
+
+        .welcome p {
+            margin: 0;
+            line-height: 1.6;
+            color: #eef2ff;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 25px 0 16px;
+            flex-wrap: wrap;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            font-size: 19px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 6px 0 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 22px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 13px;
+        }
+
+        .stat-value {
+            font-size: 31px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .stat-note {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 23px;
+            margin-bottom: 22px;
+        }
+
+        .panel h2 {
+            margin: 0 0 8px;
+            font-size: 19px;
+        }
+
+        .panel-description {
+            color: var(--muted);
+            margin: 0 0 22px;
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            min-width: 0;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 12px;
+            background: white;
+            color: var(--text);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: 2px solid #c7d2fe;
+            border-color: var(--primary);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 8px;
+            padding: 11px 16px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: #eef2ff;
+            color: var(--primary-dark);
+        }
+
+        .btn-danger {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: #fecaca;
+        }
+
+        .status {
+            margin-top: 16px;
+            min-height: 20px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .status.success {
+            color: var(--success);
+        }
+
+        .status.error {
+            color: var(--danger);
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th {
+            background: #f9fafb;
+            color: #4b5563;
+            font-size: 12px;
+        }
+
+        tbody tr:hover {
+            background: #fafaff;
+        }
+
+        .empty-state {
+            color: var(--muted);
+            text-align: center;
+            padding: 24px;
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .quick-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            background: white;
+        }
+
+        .quick-card h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+        }
+
+        .quick-card p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        .footer {
+            padding: 22px 30px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 1050px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .sidebar {
+                width: 210px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .app {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .brand-caption {
+                margin-bottom: 18px;
+            }
+
+            .nav-label {
+                margin-top: 15px;
+            }
+
+            .topbar {
+                padding: 18px;
+            }
+
+            .topbar h1 {
+                font-size: 20px;
+            }
+
+            .profile {
+                display: none;
+            }
+
+            .content {
+                padding: 18px;
+            }
+
+            .stats-grid,
+            .form-grid,
+            .quick-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h2 {
+                font-size: 21px;
+            }
+
+            .panel {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">Digii <span>Campus</span></div>
+        <div class="brand-caption">Campus Mobility Intelligence</div>
+
+        <div class="nav-label">Main Menu</div>
+
+        <button class="nav-item active" data-section="dashboard">
+            ◈ &nbsp; Dashboard
+        </button>
+
+        <button class="nav-item" data-section="transport">
+            ▣ &nbsp; Transport
+        </button>
+
+        <button class="nav-item" data-section="students">
+            ▤ &nbsp; Students
+        </button>
+
+        <button class="nav-item" data-section="routes">
+            ⇄ &nbsp; Routes
+        </button>
+
+        <button class="nav-item" data-section="bookings">
+            ▣ &nbsp; Bookings
+        </button>
+
+        <button class="nav-item" data-section="analytics">
+            ▥ &nbsp; Analytics
+        </button>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard Overview</h1>
+                <p id="pageSubtitle">
+                    Welcome to your campus mobility dashboard.
+                </p>
+            </div>
+
+            <div class="profile">Campus Administrator</div>
+        </header>
+
+        <div class="content">
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="page-section">
+
+                <div class="welcome">
+                    <h2>Welcome to Digii Campus 👋</h2>
+                    <p>
+                        Campus Mobility Intelligence helps organize student
+                        records, transport information, routes, and bookings
+                        from one place.
+                    </p>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Campus Overview</h2>
+                        <p>Live student totals are loaded from your database.</p>
+                    </div>
+
+                    <button class="btn btn-secondary" id="refreshDashboard">
+                        Refresh Dashboard
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="card">
+                        <div class="stat-label">Registered Students</div>
+                        <div class="stat-value" id="dashboardStudentCount">0</div>
+                        <div class="stat-note">
+                            Total student records in the database
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="stat-label">Transport Vehicles</div>
+                        <div class="stat-value">—</div>
+                        <div class="stat-note">
+                            Transport management module not connected yet
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="stat-label">Active Routes</div>
+                        <div class="stat-value">—</div>
+                        <div class="stat-note">
+                            Route management module not connected yet
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="stat-label">Transport Bookings</div>
+                        <div class="stat-value">—</div>
+                        <div class="stat-note">
+                            Booking management module not connected yet
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Project Modules</h2>
+                        <p>Navigate to a module to manage campus information.</p>
+                    </div>
+                </div>
+
+                <div class="quick-grid">
+                    <div class="quick-card">
+                        <h3>Student Management</h3>
+                        <p>Register students, view saved records, and delete records when necessary.</p>
+                    </div>
+
+                    <div class="quick-card">
+                        <h3>Transport Management</h3>
+                        <p>A place for campus vehicle information and transport records.</p>
+                    </div>
+
+                    <div class="quick-card">
+                        <h3>Mobility Analytics</h3>
+                        <p>A future module for summaries and campus mobility statistics.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STUDENTS -->
+            <section id="students" class="page-section" hidden>
+
+                <div class="panel">
+                    <h2>Register a Student</h2>
+                    <p class="panel-description">
+                        Enter student information below. The record will be
+                        saved through the Spring Boot API into MySQL.
+                    </p>
+
+                    <form id="studentForm">
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="studentName">Student Name *</label>
+                                <input
+                                    id="studentName"
+                                    name="studentName"
+                                    type="text"
+                                    maxlength="100"
+                                    placeholder="Enter student name"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="registerNumber">Register Number *</label>
+                                <input
+                                    id="registerNumber"
+                                    name="registerNumber"
+                                    type="text"
+                                    maxlength="30"
+                                    placeholder="Enter register number"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="department">Department *</label>
+                                <input
+                                    id="department"
+                                    name="department"
+                                    type="text"
+                                    maxlength="100"
+                                    placeholder="e.g. Computer Science"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="yearOfStudy">Year of Study *</label>
+                                <select id="yearOfStudy" name="yearOfStudy" required>
+                                    <option value="">Select year</option>
+                                    <option value="1">First Year</option>
+                                    <option value="2">Second Year</option>
+                                    <option value="3">Third Year</option>
+                                    <option value="4">Fourth Year</option>
+                                    <option value="5">Fifth Year</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="studentEmail">Email Address</label>
+                                <input
+                                    id="studentEmail"
+                                    name="email"
+                                    type="email"
+                                    maxlength="100"
+                                    placeholder="student@example.com"
+                                >
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="registerButton">
+                                Register Student
+                            </button>
+
+                            <button type="reset" class="btn btn-secondary">
+                                Clear Form
+                            </button>
+                        </div>
+
+                        <div id="studentFormStatus" class="status" role="status" aria-live="polite"></div>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Registered Students</h2>
+                            <p>Student records currently saved in MySQL.</p>
+                        </div>
+
+                        <button type="button" class="btn btn-secondary" id="refreshStudents">
+                            Refresh List
+                        </button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Student Name</th>
+                                    <th>Register Number</th>
+                                    <th>Department</th>
+                                    <th>Year</th>
+                                    <th>Email</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="studentTableBody">
+                                <tr>
+                                    <td colspan="7" class="empty-state">
+                                        Loading student records...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="studentStatus" class="status" role="status" aria-live="polite"></div>
+                </div>
+            </section>
+
+            <!-- TRANSPORT -->
+            <section id="transport" class="page-section" hidden>
+                <div class="panel">
+                    <h2>Transport Management</h2>
+                    <p class="panel-description">
+                        This module will manage campus buses and other
+                        transport vehicles.
+                    </p>
+                    <p>
+                        <strong>Module status:</strong>
+                        Backend integration pending.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ROUTES -->
+            <section id="routes" class="page-section" hidden>
+                <div class="panel">
+                    <h2>Route Management</h2>
+                    <p class="panel-description">
+                        This module will manage transport routes and campus
+                        pickup points.
+                    </p>
+                    <p>
+                        <strong>Module status:</strong>
+                        Backend integration pending.
+                    </p>
+                </div>
+            </section>
+
+            <!-- BOOKINGS -->
+            <section id="bookings" class="page-section" hidden>
+                <div class="panel">
+                    <h2>Booking Management</h2>
+                    <p class="panel-description">
+                        This module will organize campus transport bookings.
+                    </p>
+                    <p>
+                        <strong>Module status:</strong>
+                        Backend integration pending.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ANALYTICS -->
+            <section id="analytics" class="page-section" hidden>
+                <div class="panel">
+                    <h2>Mobility Analytics</h2>
+                    <p class="panel-description">
+                        Analytics will display summaries based on actual
+                        database records as additional modules are connected.
+                    </p>
+                    <p>
+                        <strong>Current live metric:</strong>
+                        Registered student count.
+                    </p>
+                    <p>
+                        Registered students:
+                        <strong id="analyticsStudentCount">0</strong>
+                    </p>
+                </div>
+            </section>
+
+        </div>
+
+        <footer class="footer">
+            Digii Campus · Campus Mobility Intelligence · Academic Project
+        </footer>
+
+    </main>
+</div>
+
+<script>
+    "use strict";
+
+    const studentApiUrl = "/api/students";
+
+    const pageTitles = {
+        dashboard: [
+            "Dashboard Overview",
+            "Welcome to your campus mobility dashboard."
+        ],
+        transport: [
+            "Transport Management",
+            "Manage campus vehicles and transport information."
+        ],
+        students: [
+            "Student Management",
+            "Organize student records and mobility information."
+        ],
+        routes: [
+            "Route Management",
+            "Manage campus pickup points and transport routes."
+        ],
+        bookings: [
+            "Booking Management",
+            "Organize campus transport bookings."
+        ],
+        analytics: [
+            "Mobility Analytics",
+            "Explore campus mobility statistics and reports."
+        ]
+    };
+
+    const pageTitle = document.getElementById("pageTitle");
+    const pageSubtitle = document.getElementById("pageSubtitle");
+    const studentForm = document.getElementById("studentForm");
+    const studentFormStatus = document.getElementById("studentFormStatus");
+    const studentStatus = document.getElementById("studentStatus");
+    const studentTableBody = document.getElementById("studentTableBody");
+    const dashboardStudentCount = document.getElementById("dashboardStudentCount");
+    const analyticsStudentCount = document.getElementById("analyticsStudentCount");
+    const registerButton = document.getElementById("registerButton");
+
+    let studentsCache = [];
+
+    function showStatus(element, message, type = "") {
+        element.textContent = message;
+        element.className = "status";
+
+        if (type) {
+            element.classList.add(type);
+        }
+    }
+
+    function updateStudentCounts(count) {
+        dashboardStudentCount.textContent = String(count);
+        analyticsStudentCount.textContent = String(count);
+    }
+
+    function showSection(sectionId) {
+        if (!pageTitles[sectionId]) {
+            return;
+        }
+
+        document.querySelectorAll(".page-section").forEach(section => {
+            section.hidden = section.id !== sectionId;
+        });
+
+        document.querySelectorAll(".nav-item").forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.section === sectionId
+            );
+        });
+
+        pageTitle.textContent = pageTitles[sectionId][0];
+        pageSubtitle.textContent = pageTitles[sectionId][1];
+
+        if (sectionId === "students") {
+            loadStudents();
+        }
+
+        if (sectionId === "dashboard" || sectionId === "analytics") {
+            loadStudentCount();
+        }
+    }
+
+    async function fetchStudents() {
+        const response = await fetch(studentApiUrl, {
+            method: "GET",
+            headers: {
+                "Accept": "application/json"
+            },
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to load student records. HTTP " + response.status);
+        }
+
+        return await response.json();
+    }
+
+    async function loadStudentCount() {
+    const countElement = document.getElementById("dashboardStudentCount");
+
+    try {
+        const response = await fetch("/api/students", {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("Could not load student records");
+        }
+
+        const students = await response.json();
+
+        countElement.textContent = String(students.length);
+
+        const analyticsElement = document.getElementById("analyticsStudentCount");
+
+        if (analyticsElement) {
+            analyticsElement.textContent = String(students.length);
+        }
+
+        console.log("Dashboard updated:", students.length);
+    } catch (error) {
+        console.error("Dashboard student count error:", error);
+    }
+}
+
+    function renderStudents(students) {
+        studentTableBody.replaceChildren();
+
+        if (students.length === 0) {
+            const row = studentTableBody.insertRow();
+            const cell = row.insertCell();
+
+            cell.colSpan = 7;
+            cell.className = "empty-state";
+            cell.textContent = "No students registered yet.";
+
+            return;
+        }
+
+        students.forEach(student => {
+            const row = studentTableBody.insertRow();
+
+            [
+                student.id,
+                student.studentName,
+                student.registerNumber,
+                student.department,
+                student.yearOfStudy,
+                student.email || ""
+            ].forEach(value => {
+                const cell = row.insertCell();
+                cell.textContent = value ?? "";
+            });
+
+            const actionCell = row.insertCell();
+            const deleteButton = document.createElement("button");
+
+            deleteButton.type = "button";
+            deleteButton.className = "btn btn-danger";
+            deleteButton.textContent = "Delete";
+
+            deleteButton.addEventListener("click", () => {
+                deleteStudent(student.id, student.studentName);
+            });
+
+            actionCell.appendChild(deleteButton);
+        });
+    }
+
+    async function loadStudents() {
+        showStatus(studentStatus, "Loading students...");
+
+        try {
+            const students = await fetchStudents();
+
+            studentsCache = students;
+
+            // Update both Dashboard and Analytics counts.
+            updateStudentCounts(students.length);
+
+            // Refresh the student table.
+            renderStudents(students);
+
+            showStatus(
+                studentStatus,
+                "Total students: " + students.length,
+                "success"
+            );
+        } catch (error) {
+            console.error("Load students error:", error);
+
+            studentTableBody.replaceChildren();
+
+            const row = studentTableBody.insertRow();
+            const cell = row.insertCell();
+
+            cell.colSpan = 7;
+            cell.className = "empty-state";
+            cell.textContent = "Could not load student records.";
+
+            showStatus(
+                studentStatus,
+                "Unable to connect to the backend. Check that Spring Boot is running.",
+                "error"
+            );
+        }
+    }
+
+    studentForm.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const student = {
+            studentName: document.getElementById("studentName").value.trim(),
+            registerNumber: document.getElementById("registerNumber").value.trim(),
+            department: document.getElementById("department").value.trim(),
+            yearOfStudy: Number(document.getElementById("yearOfStudy").value),
+            email: document.getElementById("studentEmail").value.trim() || null
+        };
+
+        if (
+            !student.studentName ||
+            !student.registerNumber ||
+            !student.department ||
+            !student.yearOfStudy
+        ) {
+            showStatus(
+                studentFormStatus,
+                "Please complete all required fields.",
+                "error"
+            );
+            return;
+        }
+
+        registerButton.disabled = true;
+        registerButton.textContent = "Registering...";
+
+        showStatus(studentFormStatus, "Saving student record...");
+
+        try {
+            const response = await fetch(studentApiUrl, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify(student)
+            });
+
+            if (!response.ok) {
+                const errorText = await response.text();
+
+                throw new Error(
+                    response.status === 409
+                        ? "That register number is already registered."
+                        : "Registration failed. " + errorText
+                );
+            }
+
+            studentForm.reset();
+
+            showStatus(
+                studentFormStatus,
+                "Student registered successfully!",
+                "success"
+            );
+
+            // Reload database records and update the counts immediately.
+            await loadStudents();
+        } catch (error) {
+            console.error("Register student error:", error);
+
+            showStatus(
+                studentFormStatus,
+                error.message || "Registration failed. Please try again.",
+                "error"
+            );
+        } finally {
+            registerButton.disabled = false;
+            registerButton.textContent = "Register Student";
+        }
+    });
+
+    async function deleteStudent(studentId, studentName) {
+        const confirmed = window.confirm(
+            'Are you sure you want to delete "' + studentName + '"?'
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        showStatus(studentStatus, "Deleting student record...");
+
+        try {
+            const response = await fetch(
+                studentApiUrl + "/" + encodeURIComponent(studentId),
+                {
+                    method: "DELETE"
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to delete student. HTTP " + response.status);
+            }
+
+            showStatus(
+                studentStatus,
+                "Student deleted successfully.",
+                "success"
+            );
+
+            await loadStudents();
+        } catch (error) {
+            console.error("Delete student error:", error);
+
+            showStatus(
+                studentStatus,
+                "Could not delete this student. Please check the server.",
+                "error"
+            );
+        }
+    }
+
+    document.querySelectorAll(".nav-item").forEach(button => {
+        button.addEventListener("click", () => {
+            showSection(button.dataset.section);
+        });
+    });
+
+    document.getElementById("refreshStudents").addEventListener("click", loadStudents);
+
+    document.getElementById("refreshDashboard").addEventListener("click", loadStudentCount);
+
+    loadStudentCount();
+</script>
+
+</body>
+</html>
