@@ -208,8 +208,6 @@ th { background: #f9fafb; color: #4b5563; }
         <button class="nav-item" data-section="transport">▣ &nbsp; Transport</button>
         <button class="nav-item" data-section="students">▤ &nbsp; Students</button>
         <button class="nav-item" data-section="routes">⇄ &nbsp; Routes</button>
-        <button class="nav-item" data-section="bookings">▣ &nbsp; Bookings</button>
-        <button class="nav-item" data-section="analytics">▥ &nbsp; Analytics</button>
     </aside>
 
     <main class="main">
@@ -246,11 +244,6 @@ th { background: #f9fafb; color: #4b5563; }
                         <div class="stat-label">Active Routes</div>
                         <div class="stat-value" id="dashboardRouteCount">0</div>
                         <div class="stat-note">Active campus routes</div>
-                    </div>
-                    <div class="card">
-                        <div class="stat-label">Transport Bookings</div>
-                        <div class="stat-value">—</div>
-                        <div class="stat-note">Booking API not connected</div>
                     </div>
                 </div>
                 <div class="section-heading"><div><h2>Project Modules</h2><p>Choose a module from the menu.</p></div></div>
@@ -353,13 +346,6 @@ th { background: #f9fafb; color: #4b5563; }
                 </div>
             </section>
 
-            <section id="bookings" class="page-section" hidden>
-                <div class="panel"><h2>Booking Management</h2><p class="panel-description">Booking backend integration is pending.</p></div>
-            </section>
-
-            <section id="analytics" class="page-section" hidden>
-                <div class="panel"><h2>Mobility Analytics</h2><p class="panel-description">Totals from connected APIs.</p><p>Registered students: <strong id="analyticsStudentCount">0</strong></p></div>
-            </section>
         </div>
         <footer class="footer">Digii Campus · Campus Mobility Intelligence · Academic Project</footer>
     </main>
@@ -378,8 +364,6 @@ const pageTitles = {
     transport: ["Transport Management", "Manage campus vehicles and transport information."],
     students: ["Student Management", "Organize student records and mobility information."],
     routes: ["Route Management", "Manage campus pickup points and transport routes."],
-    bookings: ["Booking Management", "Organize campus transport bookings."],
-    analytics: ["Mobility Analytics", "Explore campus mobility statistics."]
 };
 
 function showStatus(element, message, type = "") {
@@ -408,21 +392,38 @@ async function apiRequest(url, options = {}) {
 
 function updateStudentCounts(count) {
     $("dashboardStudentCount").textContent = String(count);
-    $("analyticsStudentCount").textContent = String(count);
 }
 
 async function loadStudentCount() {
     try {
         const data = await apiRequest(studentApiUrl);
-        updateStudentCounts(Array.isArray(data) ? data.length : 0);
-    } catch (error) { console.error("Student count:", error); }
+
+        if (!Array.isArray(data)) {
+            throw new Error("Invalid student data");
+        }
+
+        updateStudentCounts(data.length);
+
+    } catch (error) {
+        $("dashboardStudentCount").textContent = "!";
+        console.error("Student count:", error);
+    }
 }
 
 async function loadTransportCount() {
     try {
         const data = await apiRequest(transportApiUrl);
-        $("dashboardTransportCount").textContent = String(Array.isArray(data) ? data.length : 0);
-    } catch (error) { console.error("Transport count:", error); }
+
+        if (!Array.isArray(data)) {
+            throw new Error("Invalid transport data");
+        }
+
+        $("dashboardTransportCount").textContent = data.length;
+
+    } catch (error) {
+        $("dashboardTransportCount").textContent = "!";
+        console.error("Transport count:", error);
+    }
 }
 
 function renderStudents(data) {
@@ -702,7 +703,7 @@ function showSection(id) {
     if (id === "students") loadStudents();
     if (id === "transport") loadTransports();
     if (id === "routes") loadRoutes();
-    if (id === "dashboard" || id === "analytics") {
+    if (id === "dashboard") {
         loadStudentCount();
         loadTransportCount();
         loadRoutes();
